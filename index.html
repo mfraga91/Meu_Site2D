@@ -1,14 +1,245 @@
+<!-- index.html -->
 <!DOCTYPE html>
-<html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Bullying na Escola</title>
-    </head>
-        <body>
-                <h1>Bullying na Escola</h1>
-            <p>Este site tem como objetivo conscientizar estudantes, professores, famílias e a comunidade escolar sobre o bullying, seus impactos e formas de prevenção, promovendo o respeito, a empatia, a inclusão e a construção de um ambiente escolar seguro e acolhedor.</p>
-            <p>Além de reunir informações, orientações, materiais educativos, campanhas e atividades sobre o bullying no ambiente escolar. Aqui você encontrará conteúdos que ajudam a identificar situações de bullying, compreender suas consequências e conhecer estratégias para prevenir e combater esse problema, incentivando uma cultura de respeito às diferenças, diálogo e convivência saudável entre todos os membros da comunidade escolar.</p>
-         </body>
-    </html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=2.0">
+    <title>Escola Segura | Conscientização e Combate ao Bullying</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+    <!-- Barra de Acessibilidade -->
+    <div class="top-accessibility" aria-label="Controles de Acessibilidade">
+        <div class="container accessibility-flex">
+            <span>Acessibilidade:</span>
+            <div class="btn-group">
+                <button id="btn-increase-font" aria-label="Aumentar fonte">A+</button>
+                <button id="btn-decrease-font" aria-label="Diminuir fonte">A-</button>
+                <button id="btn-contrast" aria-label="Alternar alto contraste">Alto Contraste</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação -->
+    <header class="header">
+        <div class="container header-flex">
+            <a href="#" class="logo">Escola<span>Segura</span></a>
+            <nav class="nav-menu">
+                <a href="#pilares">Pilares</a>
+                <a href="#abas-tipos">Tipos de Bullying</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="#faq">Perguntas Frequentes</a>
+            </nav>
+            <a href="#contato" class="btn btn-primary nav-cta">Solicitar Programa</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">Ambiente Escolar Saudável</span>
+                <h1>Transforme sua escola em um espaço livre de intimidação e medo</h1>
+                <p>Implemente a metodologia definitiva de conscientização, diagnóstico e mediação contra o bullying e cyberbullying. Proteja o desenvolvimento emocional dos seus alunos.</p>
+                <div class="hero-actions">
+                    <a href="#contato" class="btn btn-primary btn-large">Implementar na Minha Escola</a>
+                    <a href="#abas-tipos" class="btn btn-secondary btn-large">Saiba Como Identificar</a>
+                </div>
+                <div class="hero-trust">
+                    <p><strong>+150 escolas</strong> atendidas e mais de <strong>45.000 alunos</strong> impactados com segurança e empatia.</p>
+                </div>
+            </div>
+            <div class="hero-card-visual">
+                <div class="stat-card">
+                    <span class="stat-number">80%</span>
+                    <span class="stat-text">Redução de episódios de intimidação em escolas parceiras no 1º semestre.</span>
+                </div>
+                <div class="stat-card highlight">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-text">Adequado às diretrizes da Lei nº 13.185 (Programa de Combate à Intimidação Sistemática).</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilares do Programa -->
+    <section id="pilares" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Como Atuamos na Prevenção do Bullying</h2>
+                <p>Uma abordagem integrada que envolve gestão, professores, alunos e famílias.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Diagnóstico e Protocolo</h3>
+                    <p>Mapeamento anônimo do clima escolar e criação de fluxos claros para denúncia, acolhimento e resolução de conflitos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Capacitação Docente</h3>
+                    <p>Treinamentos práticos para educadores identificarem sinais sutis de sofrimento psíquico e agirem preventivamente.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Oficinas de Empatia</h3>
+                    <p>Dinâmicas socioemocionais para conscientizar os estudantes sobre respeito às diferenças e cultura de paz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Abas Interativas: Tipos de Bullying -->
+    <section id="abas-tipos" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Compreenda as Variadas Formas de Bullying</h2>
+                <p>O primeiro passo para o combate é a identificação precisa das condutas agressivas.</p>
+            </div>
+
+            <div class="tabs-wrapper">
+                <div class="tabs-header" role="tablist">
+                    <button class="tab-btn active" data-tab="tab-1" role="tab" aria-selected="true">Bullying Verbal</button>
+                    <button class="tab-btn" data-tab="tab-2" role="tab" aria-selected="false">Bullying Físico</button>
+                    <button class="tab-btn" data-tab="tab-3" role="tab" aria-selected="false">Cyberbullying</button>
+                    <button class="tab-btn" data-tab="tab-4" role="tab" aria-selected="false">Bullying Social</button>
+                </div>
+
+                <div class="tabs-content">
+                    <div id="tab-1" class="tab-panel active" role="tabpanel">
+                        <h3>Bullying Verbal e Psicológico</h3>
+                        <p>Insultos, apelidos pejorativos, piadas ofensivas recorrentes e ameaças sutis ou explícitas.</p>
+                        <ul>
+                            <li><strong>Sinais de alerta:</strong> Mudança repentina no vocabulário, isolamento no recreio, queda de rendimento escolar.</li>
+                            <li><strong>Impacto:</strong> Danos severos à autoimagem, ansiedade social e depressão infantil.</li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-2" class="tab-panel" role="tabpanel">
+                        <h3>Bullying Físico e Material</h3>
+                        <p>Agressões corporais, empurrões, beliscões, bem como o furto, ocultação ou destruição de pertences da vítima.</p>
+                        <ul>
+                            <li><strong>Sinais de alerta:</strong> Roupas rasgadas, materiais escolares danificados, hematomas sem explicação clara.</li>
+                            <li><strong>Impacto:</strong> Sensação constante de insegurança e recusa sistemática em ir à escola.</li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-3" class="tab-panel" role="tabpanel">
+                        <h3>Cyberbullying (Ambiente Digital)</h3>
+                        <p>Humilhações, disseminação de falsos boatos, exclusão de grupos e vazamento de fotos/mensagens privadas em redes sociais e aplicativos.</p>
+                        <ul>
+                            <li><strong>Sinais de alerta:</strong> Uso compulsivo ou esquiva total do celular/computador, agitação ao receber notificações.</li>
+                            <li><strong>Impacto:</strong> Agressão ininterrupta (24 horas por dia), sem ambiente de refúgio para o jovem.</li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-4" class="tab-panel" role="tabpanel">
+                        <h3>Bullying Social e Relacional</h3>
+                        <p>Exclusão proposital de atividades em grupo, espalhar rumores danosos e incentivar outros alunos a ignorarem a vítima.</p>
+                        <ul>
+                            <li><strong>Sinais de alerta:</strong> Aluno sempre sozinho em trabalhos de equipe, ausência de convites para eventos sociais.</li>
+                            <li><strong>Impacto:</strong> Sentimento profundo de rejeição, baixa autoestima e sensação de invisibilidade.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrossel de Depoimentos (Renderizado via JS) -->
+    <section id="depoimentos" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Resultados Reais nas Instituições de Ensino</h2>
+                <p>Veja o depoimento de gestores e educadores que transformaram o clima escolar.</p>
+            </div>
+
+            <div class="carousel-container">
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Inserido dinamicamente via JS -->
+                </div>
+                <div class="carousel-controls">
+                    <button id="prev-btn" aria-label="Depoimento Anterior">← Anterior</button>
+                    <button id="next-btn" aria-label="Próximo Depoimento">Próximo →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perguntas Frequentes / Acordeão (Renderizado via JS) -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Perguntas Frequentes</h2>
+                <p>Dúvidas comuns de gestores escolares e pais sobre o projeto e a legislação.</p>
+            </div>
+
+            <div class="accordion" id="accordion-container">
+                <!-- Inserido dinamicamente via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de Contato / Conversão -->
+    <section id="contato" class="section bg-primary text-white">
+        <div class="container grid-form">
+            <div class="form-info">
+                <h2>Traga o Programa Escola Segura para sua Instituição</h2>
+                <p>Nossa equipe de psicopedagogos e especialistas em direito educacional está pronta para desenhar um plano sob medida para sua escola.</p>
+                <div class="info-list">
+                    <p>✓ Atendimento de acordo com a Lei 13.185/2015</p>
+                    <p>✓ Material pedagógico exclusivo para alunos e professores</p>
+                    <p>✓ Suporte contínuo para mediação de casos complexos</p>
+                </div>
+            </div>
+            <div class="form-wrapper">
+                <form id="contact-form" onsubmit="event.preventDefault(); alert('Obrigado! Nossa equipe entrará em contato em breve.');">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" required placeholder="Digite seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail Profissional</label>
+                        <input type="email" id="email" required placeholder="seuemail@escola.com.br">
+                    </div>
+                    <div class="form-group">
+                        <label for="cargo">Seu Cargo / Função</label>
+                        <select id="cargo" required>
+                            <option value="">Selecione...</option>
+                            <option value="diretor">Diretor(a) / Mantenedor(a)</option>
+                            <option value="coordenador">Coordenador(a) Pedagógico(a)</option>
+                            <option value="psicologo">Psicólogo(a) Escolar</option>
+                            <option value="professor">Professor(a)</option>
+                            <option value="pai">Pai, Mãe ou Responsável</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="escola">Nome da Escola / Instituição</label>
+                        <input type="text" id="escola" required placeholder="Nome da instituição">
+                    </div>
+                    <button type="submit" class="btn btn-dark btn-block">Solicitar Proposta Gratuita</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo text-white">Escola<span>Segura</span></a>
+                <p>Promovendo a cultura da paz e a empatia no ambiente educacional.</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 Escola Segura. Todos os direitos reservados. Projeto alinhado à Lei de Combate ao Bullying.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

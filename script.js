@@ -1,163 +1,137 @@
-// script.js
-
-document.addEventListener('DOMContentLoaded', () => {
-
-    /* --- 1. ACESSIBILIDADE: CONTROLE DE FONTE E ALTO CONTRASTE --- */
-    let currentFontSize = 16;
-    const btnIncrease = document.getElementById('btn-increase-font');
-    const btnDecrease = document.getElementById('btn-decrease-font');
-    const btnContrast = document.getElementById('btn-contrast');
-
-    if (btnIncrease && btnDecrease) {
-        btnIncrease.addEventListener('click', () => adjustFontSize(1));
-        btnDecrease.addEventListener('click', () => adjustFontSize(-1));
-    }
-
-    function adjustFontSize(delta) {
-        let novaFonte = currentFontSize + delta;
-        if (novaFonte >= 12 && novaFonte <= 24) {
-            currentFontSize = novaFonte;
-            document.documentElement.style.fontSize = `${currentFontSize}px`;
-        }
-    }
-
-    if (btnContrast) {
-        btnContrast.addEventListener('click', () => {
-            document.body.classList.toggle('high-contrast');
-        });
-    }
-
-    /* --- 2. GERENCIAMENTO DAS ABAS INTERATIVAS --- */
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. GESTÃO DE ABAS
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".tab-content");
 
     tabButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            const targetTab = button.getAttribute('data-tab');
+        button.addEventListener("click", () => {
+            const target = button.getAttribute("aria-controls");
 
             tabButtons.forEach(btn => {
-                btn.classList.remove('active');
-                btn.setAttribute('aria-selected', 'false');
+                btn.classList.remove("active");
+                btn.setAttribute("aria-selected", "false");
             });
-            tabPanels.forEach(panel => panel.classList.remove('active'));
 
-            button.classList.add('active');
-            button.setAttribute('aria-selected', 'true');
-            document.getElementById(targetTab).classList.add('active');
+            tabContents.forEach(content => {
+                content.classList.remove("active");
+            });
+
+            button.classList.add("active");
+            button.setAttribute("aria-selected", "true");
+            document.getElementById(target).classList.add("active");
         });
     });
 
-    /* --- 3. CARROSSEL DE DEPOIMENTOS (RENDERIZADO VIA ARRAY) --- */
+    // 2. ACESSIBILIDADE: CONTROLE DE FONTE E ALTO CONTRASTE
+    let currentFontSize = 16;
+    const body = document.body;
+
+    document.getElementById("btn-increase-font").addEventListener("click", () => {
+        if (currentFontSize < 24) {
+            currentFontSize += 2;
+            body.style.fontSize = `${currentFontSize}px`;
+        }
+    });
+
+    document.getElementById("btn-decrease-font").addEventListener("click", () => {
+        if (currentFontSize > 12) {
+            currentFontSize -= 2;
+            body.style.fontSize = `${currentFontSize}px`;
+        }
+    });
+
+    document.getElementById("btn-contrast").addEventListener("click", () => {
+        body.classList.toggle("high-contrast");
+    });
+
+    // 3. CARROSSEL VIA ARRAY DE OBJETOS
     const depoimentos = [
         {
-            texto: "A implementação do projeto mudou completamente o clima no nosso colégio. Conseguimos agir antes que conflitos verbais se tornassem graves.",
-            autor: "Profa. Maria Helena Ramos",
-            cargo: "Diretora Pedagógica - Colégio Horizonte"
+            texto: "Após a implementação dos protocolos, os casos relatados de agressão verbal diminuíram radicalmente em nossa instituição.",
+            autor: "Profa. Mariana Silva - Diretora Pedagógica"
         },
         {
-            texto: "O treinamento com a equipe docente deu ferramentas práticas. Hoje os professores sabem como intervir com empatia e segurança jurídica.",
-            autor: "Carlos Eduardo Mendes",
-            cargo: "Coordenador de Ensino Fundamental"
+            texto: "O canal anônimo trouxe tranquilidade para os alunos que antes tinham receio de relatar abusos.",
+            autor: "Carlos Eduardo - Psicólogo Escolar"
         },
         {
-            texto: "Os alunos engajaram de forma impressionante nas oficinas. O Cyberbullying reduziu drasticamente nos grupos de conversa da turma.",
-            autor: "Dra. Luciana Freitas",
-            cargo: "Psicóloga Escolar"
+            texto: "A formação oferecida transformou o clima da sala de aula e a integração entre os próprios estudantes.",
+            autor: "Fernanda Lima - Mãe de Aluno"
         }
     ];
 
-    const carouselTrack = document.getElementById('carousel-track');
-    const prevBtn = document.getElementById('prev-btn');
-    const nextBtn = document.getElementById('next-btn');
-    let currentIndex = 0;
+    let currentSlide = 0;
+    const carouselContainer = document.getElementById("carousel-container");
 
-    function renderCarousel() {
-        if (!carouselTrack) return;
-        carouselTrack.innerHTML = depoimentos.map(dep => `
-            <div class="testimonial-card">
-                <p class="testimonial-quote">"${dep.texto}"</p>
-                <div class="testimonial-author">${dep.autor}</div>
-                <div class="testimonial-role">${dep.cargo}</div>
+    function renderSlide(index) {
+        const item = depoimentos[index];
+        carouselContainer.innerHTML = `
+            <div class="testimonial-item">
+                <p>"${item.texto}"</p>
+                <span>— ${item.autor}</span>
             </div>
-        `).join('');
+        `;
     }
 
-    function updateCarousel() {
-        if (!carouselTrack) return;
-        carouselTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
-    }
+    document.getElementById("next-slide").addEventListener("click", () => {
+        currentSlide = (currentSlide + 1) % depoimentos.length;
+        renderSlide(currentSlide);
+    });
 
-    if (nextBtn && prevBtn) {
-        nextBtn.addEventListener('click', () => {
-            currentIndex = (currentIndex + 1) % depoimentos.length;
-            updateCarousel();
-        });
+    document.getElementById("prev-slide").addEventListener("click", () => {
+        currentSlide = (currentSlide - 1 + depoimentos.length) % depoimentos.length;
+        renderSlide(currentSlide);
+    });
 
-        prevBtn.addEventListener('click', () => {
-            currentIndex = (currentIndex - 1 + depoimentos.length) % depoimentos.length;
-            updateCarousel();
-        });
-    }
+    renderSlide(currentSlide);
 
-    /* --- 4. ACORDEÃO FAQ (RENDERIZADO VIA ARRAY) --- */
+    // 4. ACORDEÃO (FAQ) VIA ARRAY DE OBJETOS
     const faqData = [
         {
-            pergunta: "Como o programa atende à Lei Federal nº 13.185?",
-            resposta: "O programa estrutura todos os relatórios de diagnóstico, planos de prevenção e capacitações exigidos pela legislação sobre Intimidação Sistemática, deixando a escola 100% em conformidade jurídica."
+            pergunta: "O que caracteriza juridicamente o bullying escolar?",
+            resposta: "De acordo com a Lei 13.185/2015, caracteriza-se como intimidação sistemática todo ato de violência física ou psicológica, intencional e repetitivo, praticado sem motivação evidente por indivíduo ou grupo."
         },
         {
-            pergunta: "Qual é a duração recomendada do projeto na escola?",
-            resposta: "O ciclo completo é anual, incluindo diagnóstico inicial, workshops trimestrais com alunos, capacitação continuada para professores e relatórios de acompanhamento."
+            pergunta: "Como a escola pode ser responsabilizada?",
+            resposta: "Instituições de ensino têm a obrigação legal de implementar medidas de conscientização, prevenção e combate à intimidação sistemática, devendo estabelecer protocolos claros de mediação."
         },
         {
-            pergunta: "O programa atende a casos de Cyberbullying?",
-            resposta: "Sim. Possuímos módulos específicos voltados para etiqueta digital, uso responsável de redes sociais e prevenção da violência virtual."
-        },
-        {
-            pergunta: "Como os pais são envolvidos no processo?",
-            resposta: "Oferecemos palestras direcionadas às famílias com orientações sobre como identificar sinais em casa e como manter um diálogo aberto com a escola."
+            pergunta: "O programa atende a colégios públicos e particulares?",
+            resposta: "Sim. A metodologia é flexível e adaptável para diferentes portes de instituições de ensino básico, fundamental e médio."
         }
     ];
 
-    const accordionContainer = document.getElementById('accordion-container');
+    const accordionContainer = document.getElementById("accordion-container");
 
-    function renderAccordion() {
-        if (!accordionContainer) return;
-        accordionContainer.innerHTML = faqData.map((item, index) => `
-            <div class="accordion-item">
-                <button class="accordion-header" data-index="${index}">
-                    <span>${item.pergunta}</span>
-                    <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-body" id="faq-body-${index}">
-                    <p>${item.resposta}</p>
-                </div>
+    faqData.forEach((item, index) => {
+        const accItem = document.createElement("div");
+        accItem.classList.add("accordion-item");
+
+        accItem.innerHTML = `
+            <button class="accordion-header" aria-expanded="false">
+                ${item.pergunta}
+                <span>+</span>
+            </button>
+            <div class="accordion-body">
+                <p>${item.resposta}</p>
             </div>
-        `).join('');
+        `;
 
-        const headers = accordionContainer.querySelectorAll('.accordion-header');
-        headers.forEach(header => {
-            header.addEventListener('click', () => {
-                const index = header.getAttribute('data-index');
-                const body = document.getElementById(`faq-body-${index}`);
-                const isOpen = body.classList.contains('open');
-
-                document.querySelectorAll('.accordion-body').forEach(b => {
-                    b.classList.remove('open');
-                    b.style.maxHeight = null;
-                });
-                document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('active'));
-
-                if (!isOpen) {
-                    header.classList.add('active');
-                    body.classList.add('open');
-                    body.style.maxHeight = body.scrollHeight + "px";
-                }
+        const headerBtn = accItem.querySelector(".accordion-header");
+        headerBtn.addEventListener("click", () => {
+            const isActive = accItem.classList.contains("active");
+            
+            document.querySelectorAll(".accordion-item").forEach(el => {
+                el.classList.remove("active");
+                el.querySelector(".accordion-header span").textContent = "+";
             });
-        });
-    }
 
-    /* --- INICIALIZAÇÃO DE COMPONENTES --- */
-    renderCarousel();
-    renderAccordion();
+            if (!isActive) {
+                accItem.classList.add("active");
+                headerBtn.querySelector("span").textContent = "-";
+            }
+        });
+
+        accordionContainer.appendChild(accItem);
+    });
 });
